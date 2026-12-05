@@ -1,0 +1,86 @@
+{
+  "clientVersion": "154.8.6",
+  "capturedOn": "2026-12-05",
+  "characters": [
+    {
+      "resourceId": 530,
+      "nameCode": 5188,
+      "name": "思凯",
+      "skills": {
+        "skill1": "icn_skill_debuffimmune_01",
+        "skill2": "icn_skill_atkup_01",
+        "burst": "icn_skill_c530_ult"
+      },
+      "source": {
+        "url": "https://sg-tools-cdn.blablalink.com/to-86/0c1d9129faefa2d0053dcbbf974b28ca.json",
+        "sha256": "97a57aa5123075e1b4b54d47a45c6d7eee2ea619f7dee18edf1dfa7d280a5e71"
+      }
+    },
+    {
+      "resourceId": 34,
+      "nameCode": 5190,
+      "name": "基里：眼花鲁道夫",
+      "skills": {
+        "skill1": "icn_skill_damage_01",
+        "skill2": "icn_skill_atkup_01",
+        "burst": "icn_skill_c034_ult"
+      },
+      "source": {
+        "url": "https://sg-tools-cdn.blablalink.com/st-06/a6c5c00b95fbc81263ee9c3eb3b09afc.json",
+        "sha256": "79f1d9490fdfae9f07ec84966b5526cbe0115b7eaef8e30e7262e63dd1dd7dd2"
+      }
+    },
+    {
+      "resourceId": 522,
+      "nameCode": 5189,
+      "name": "布蕾德：圣诞蛋糕",
+      "skills": {
+        "skill1": "icn_skill_heal_01",
+        "skill2": "icn_skill_atkup_01",
+        "burst": "icn_skill_c522_ult"
+      },
+      "source": {
+        "url": "https://sg-tools-cdn.blablalink.com/sr-77/220af5d20ed128f17307fe57f6a28baa.json",
+        "sha256": "a88d76e82ae1d255fa76a861444787d933202de3cd845b52d7321225af2fdcce"
+      }
+    }
+  ],
+  "costumes": [
+    {
+      "resourceId": 23,
+      "index": 1,
+      "name": "圣夜潜行",
+      "source": {
+        "url": "https://sg-tools-cdn.blablalink.com/nn-94/a6eab78774c3e15d250c8e87c0318ba6.json",
+        "sha256": "684c911654a7ff30fee02fa77566dcbdf18bc4e3eb988edaf3abf13d6b00ed16"
+      }
+    },
+    {
+      "resourceId": 30,
+      "index": 3,
+      "name": "锦衣藏徽",
+      "source": {
+        "url": "https://sg-tools-cdn.blablalink.com/ut-26/c082bad89391df16d2c35549eb10e2ec.json",
+        "sha256": "7f393455b2bd6da45a2a1011998cb316d420f51113418682cc5edda3b3741af6"
+      }
+    },
+    {
+      "resourceId": 280,
+      "index": 2,
+      "name": "纱隐牡丹",
+      "source": {
+        "url": "https://sg-tools-cdn.blablalink.com/ud-79/9e9b251c0c67aaab9e4dd7955ce308fa.json",
+        "sha256": "503068ed7e0cdb0ca59b0b5a046100583207988f81fbaa4ce1643f422ead07c2"
+      }
+    },
+    {
+      "resourceId": 355,
+      "index": 1,
+      "name": "毛绒兔兔",
+      "source": {
+        "url": "https://sg-tools-cdn.blablalink.com/yi-10/a6bc1ed46e4e2b77ebe1e7b855fdebc7.json",
+        "sha256": "9f674bff171682f980e6bd60861a11398ae8314d7399148cf93719fc38b95419"
+      }
+    }
+  ]
+}

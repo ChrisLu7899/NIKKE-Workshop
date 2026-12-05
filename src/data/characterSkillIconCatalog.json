@@ -74,6 +74,11 @@
     "skill2": "generic/icn_skill_stathp_01.png",
     "burst": "burst/c033.png"
   },
+  "34": {
+    "skill1": "generic/icn_skill_damage_01.png",
+    "skill2": "generic/icn_skill_atkup_01.png",
+    "burst": "burst/c034.png"
+  },
   "40": {
     "skill1": "generic/icn_skill_atkup_01.png",
     "skill2": "generic/icn_skill_burstgaugespeedup_01.png",
@@ -813,6 +818,16 @@
     "skill1": "generic/icn_skill_atkup_01.png",
     "skill2": "generic/icn_skill_debuffremove_01.png",
     "burst": "burst/c521.png"
+  },
+  "522": {
+    "skill1": "generic/icn_skill_heal_01.png",
+    "skill2": "generic/icn_skill_atkup_01.png",
+    "burst": "burst/c522.png"
+  },
+  "530": {
+    "skill1": "generic/icn_skill_debuffimmune_01.png",
+    "skill2": "generic/icn_skill_atkup_01.png",
+    "burst": "burst/c530.png"
   },
   "532": {
     "skill1": "generic/icn_skill_heal_01.png",

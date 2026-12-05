@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-10-29",
+  "revision": "2026-12-05",
   "source": "NIKKE_files validated extracted asset library",
-  "characterCount": 206,
-  "artworkCount": 633,
+  "characterCount": 209,
+  "artworkCount": 640,
   "characters": {
     "100": [
       {
@@ -1399,6 +1399,12 @@
         "url": "/ui-assets/nikke/character-artwork/favorite_c280.webp"
       },
       {
+        "id": "skin-2",
+        "label": "纱隐牡丹",
+        "assetId": "c280_02",
+        "url": "/ui-assets/nikke/character-artwork/c280_02.webp"
+      },
+      {
         "id": "lobby-burst-default",
         "label": "技能动画 · 默认",
         "assetId": "lobby_burst_c280_00",
@@ -1911,6 +1917,12 @@
         "label": "默认",
         "assetId": "c355",
         "url": "/ui-assets/nikke/character-artwork/c355.webp"
+      },
+      {
+        "id": "skin-1",
+        "label": "毛绒兔兔",
+        "assetId": "c355_01",
+        "url": "/ui-assets/nikke/character-artwork/c355_01.webp"
       },
       {
         "id": "lobby-burst-default",
@@ -2609,6 +2621,22 @@
         "label": "技能动画 · 默认",
         "assetId": "lobby_burst_c521_00",
         "url": "/ui-assets/nikke/character-artwork/lobby_burst_c521_00.webp"
+      }
+    ],
+    "522": [
+      {
+        "id": "default",
+        "label": "默认",
+        "assetId": "c522",
+        "url": "/ui-assets/nikke/character-artwork/c522.webp"
+      }
+    ],
+    "530": [
+      {
+        "id": "default",
+        "label": "默认",
+        "assetId": "c530",
+        "url": "/ui-assets/nikke/character-artwork/c530.webp"
       }
     ],
     "532": [
@@ -3715,6 +3743,12 @@
         "url": "/ui-assets/nikke/character-artwork/c023.webp"
       },
       {
+        "id": "skin-1",
+        "label": "圣夜潜行",
+        "assetId": "c023_01",
+        "url": "/ui-assets/nikke/character-artwork/c023_01.webp"
+      },
+      {
         "id": "lobby-burst-default",
         "label": "技能动画 · 默认",
         "assetId": "lobby_burst_c023_00",
@@ -3745,6 +3779,12 @@
         "label": "珍藏品背景",
         "assetId": "favorite_c030",
         "url": "/ui-assets/nikke/character-artwork/favorite_c030.webp"
+      },
+      {
+        "id": "skin-3",
+        "label": "锦衣藏徽",
+        "assetId": "c030_03",
+        "url": "/ui-assets/nikke/character-artwork/c030_03.webp"
       },
       {
         "id": "lobby-burst-default",
@@ -4213,6 +4253,14 @@
         "label": "最后的爱恋",
         "assetId": "c019_01",
         "url": "/ui-assets/nikke/character-artwork/c019_01.webp"
+      }
+    ],
+    "034": [
+      {
+        "id": "default",
+        "label": "默认",
+        "assetId": "c034",
+        "url": "/ui-assets/nikke/character-artwork/c034.webp"
       }
     ]
   }

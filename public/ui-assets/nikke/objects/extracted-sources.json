@@ -1,7 +1,7 @@
 {
   "schema": "character-card-objects-delivery-v1",
   "method": "Native PNG bytes; no crop, recoloring, resize, background, embedded level, or screenshot processing",
-  "formal_manifest_sha256": "186bd1acd34d7043677856d0e2688f25971ed933633d495a2712ebe6f6b55110",
+  "formal_manifest_sha256": "8bc309cb52868e90625a86e8de4bc3d021db5382dc14520caced840750ce03d9",
   "producer_sha256": "8a65ff186e27eb83f6c5b9fb932f6506a7e3bb939aa3da28ace827148cad6ca2",
   "source_manifest": {
     "schema": "character-card-objects-layered-v1",
@@ -72,6 +72,17 @@
           "CAB-3b1d78c8360d84b421a2765e88f18d3d"
         ],
         "source_id": "icons-skill(hd)_assets_all.bundle:766627528668bce2b2206156af05479d95235539a51abd87c47df0ddbbb0e508"
+      },
+      {
+        "normalized_bundle": "icons-skill(hd)_assets_all.bundle",
+        "resource_key": "icons-skill(hd)_assets_all_2c4a03dd127ff15215e06e9e2a6f38af.bundle",
+        "region": "dp",
+        "bundle_hash": "2c4a03dd127ff15215e06e9e2a6f38af",
+        "bundle_sha256": "c8ddfe05b0696ce5a6dfbd1e817d4d79dafea00e71b12a838824349c852e4e8c",
+        "cabs": [
+          "CAB-3b1d78c8360d84b421a2765e88f18d3d"
+        ],
+        "source_id": "icons-skill(hd)_assets_all.bundle:c8ddfe05b0696ce5a6dfbd1e817d4d79dafea00e71b12a838824349c852e4e8c"
       }
     ],
     "items": [
@@ -1089,7 +1100,7 @@
       {
         "normalized_bundle": "icons-skill(hd)_assets_all.bundle",
         "sprite_name": "icn_skill_atkup_01",
-        "cab": "CAB-943be9ada3c8167954fe4942ddb49057",
+        "cab": "CAB-3b1d78c8360d84b421a2765e88f18d3d",
         "path_id": "-3145086198959993442",
         "size": [
           99,
@@ -1100,11 +1111,19 @@
         "rect": "Rectf(height=128.0, width=128.0, x=0.0, y=0.0)",
         "pivot": "Vector2f(0.5, 0.5)",
         "border": "Vector4f(0.0, 0.0, 0.0, 0.0)",
-        "review_status": "visually_verified",
-        "reviewed_at": "2026-09-07",
-        "review_note": "Individually inspected at native resolution on neutral gray; silhouette, glyph detail, alpha edge and no level/frame contamination checked.",
         "file": "originals/icn_skill_atkup_01.png",
-        "source_id": "icons-skill(hd)_assets_all.bundle:f726ec7da128c96b7dc9dc8ffc157f227f5d765f3ea9af0211878767622cb553"
+        "review_status": "visually_verified",
+        "reviewed_at": "2026-12-05",
+        "review_note": "逐图核对原生技能 glyph；轮廓、透明通道及边界完整，与精确 Sprite 身份一致。",
+        "visual_review": {
+          "status": "passed",
+          "png_sha256": "892057f1ae22f680fc721daa402478572e8080d4e04c6b1f18569e9695114026",
+          "evidence": [
+            "NIKKE_files/work/client-updates/154.8.6-20261205-plugin-targeted/sprite-review.png"
+          ],
+          "note": "已实际查看每张图标。"
+        },
+        "source_id": "icons-skill(hd)_assets_all.bundle:c8ddfe05b0696ce5a6dfbd1e817d4d79dafea00e71b12a838824349c852e4e8c"
       },
       {
         "normalized_bundle": "icons-skill(hd)_assets_all.bundle",
@@ -5284,20 +5303,17 @@
         "border": "Vector4f(0.0, 0.0, 0.0, 0.0)",
         "file": "originals/icn_skill_damage_01.png",
         "review_status": "visually_verified",
-        "reviewed_at": "2026-10-29",
-        "review_note": "逐项查看原始透明PNG及灰底复核：原生glyph轮廓完整，无错位/黑边；魔方为当前ie_10015绿色外框，绑定当前业务表1000318。",
+        "reviewed_at": "2026-12-05",
+        "review_note": "逐图核对原生技能 glyph；轮廓、透明通道及边界完整，与精确 Sprite 身份一致。",
         "visual_review": {
-          "png_sha256": "b1c9e22aad2fc7fcb20d83401ef6ac5fb9860fcb776dce9b0542394ed32a9f2f",
           "status": "passed",
-          "reviewer": "Codex visual QA",
-          "reviewed_at": "2026-10-29",
-          "note": "逐项查看原始透明PNG及灰底复核：原生glyph轮廓完整，无错位/黑边；魔方为当前ie_10015绿色外框，绑定当前业务表1000318。",
+          "png_sha256": "b1c9e22aad2fc7fcb20d83401ef6ac5fb9860fcb776dce9b0542394ed32a9f2f",
           "evidence": [
-            "NIKKE_files/work/client-updates/153.6.10-20261029-plugin-targeted/object-candidates/originals/icn_skill_damage_01.png",
-            "NIKKE_files/work/client-updates/153.6.10-20261029-plugin-targeted/object-candidates/review-background.png"
-          ]
+            "NIKKE_files/work/client-updates/154.8.6-20261205-plugin-targeted/sprite-review.png"
+          ],
+          "note": "已实际查看每张图标。"
         },
-        "source_id": "icons-skill(hd)_assets_all.bundle:766627528668bce2b2206156af05479d95235539a51abd87c47df0ddbbb0e508"
+        "source_id": "icons-skill(hd)_assets_all.bundle:c8ddfe05b0696ce5a6dfbd1e817d4d79dafea00e71b12a838824349c852e4e8c"
       },
       {
         "normalized_bundle": "icons-skill(hd)_assets_all.bundle",
@@ -5382,7 +5398,7 @@
       {
         "normalized_bundle": "icons-skill(hd)_assets_all.bundle",
         "sprite_name": "icn_skill_debuffimmune_01",
-        "cab": "CAB-943be9ada3c8167954fe4942ddb49057",
+        "cab": "CAB-3b1d78c8360d84b421a2765e88f18d3d",
         "path_id": "2415639031712932047",
         "size": [
           66,
@@ -5393,11 +5409,19 @@
         "rect": "Rectf(height=128.0, width=128.0, x=0.0, y=0.0)",
         "pivot": "Vector2f(0.5, 0.5)",
         "border": "Vector4f(0.0, 0.0, 0.0, 0.0)",
-        "review_status": "visually_verified",
-        "reviewed_at": "2026-09-07",
-        "review_note": "Individually inspected at native resolution on neutral gray; silhouette, glyph detail, alpha edge and no level/frame contamination checked.",
         "file": "originals/icn_skill_debuffimmune_01.png",
-        "source_id": "icons-skill(hd)_assets_all.bundle:f726ec7da128c96b7dc9dc8ffc157f227f5d765f3ea9af0211878767622cb553"
+        "review_status": "visually_verified",
+        "reviewed_at": "2026-12-05",
+        "review_note": "逐图核对原生技能 glyph；轮廓、透明通道及边界完整，与精确 Sprite 身份一致。",
+        "visual_review": {
+          "status": "passed",
+          "png_sha256": "da7bf63afb28c227d25291e6ca20f308316e8c79e32756e2b0c781f713bc19a7",
+          "evidence": [
+            "NIKKE_files/work/client-updates/154.8.6-20261205-plugin-targeted/sprite-review.png"
+          ],
+          "note": "已实际查看每张图标。"
+        },
+        "source_id": "icons-skill(hd)_assets_all.bundle:c8ddfe05b0696ce5a6dfbd1e817d4d79dafea00e71b12a838824349c852e4e8c"
       },
       {
         "normalized_bundle": "icons-skill(hd)_assets_all.bundle",
@@ -5495,20 +5519,17 @@
         "border": "Vector4f(0.0, 0.0, 0.0, 0.0)",
         "file": "originals/icn_skill_heal_01.png",
         "review_status": "visually_verified",
-        "reviewed_at": "2026-10-29",
-        "review_note": "逐项查看原始透明PNG及灰底复核：原生glyph轮廓完整，无错位/黑边；魔方为当前ie_10015绿色外框，绑定当前业务表1000318。",
+        "reviewed_at": "2026-12-05",
+        "review_note": "逐图核对原生技能 glyph；轮廓、透明通道及边界完整，与精确 Sprite 身份一致。",
         "visual_review": {
-          "png_sha256": "9387a3fcaa3d487e08b0a799175e14298c10c75ac0e744daa8dfcc16dace4f19",
           "status": "passed",
-          "reviewer": "Codex visual QA",
-          "reviewed_at": "2026-10-29",
-          "note": "逐项查看原始透明PNG及灰底复核：原生glyph轮廓完整，无错位/黑边；魔方为当前ie_10015绿色外框，绑定当前业务表1000318。",
+          "png_sha256": "9387a3fcaa3d487e08b0a799175e14298c10c75ac0e744daa8dfcc16dace4f19",
           "evidence": [
-            "NIKKE_files/work/client-updates/153.6.10-20261029-plugin-targeted/object-candidates/originals/icn_skill_heal_01.png",
-            "NIKKE_files/work/client-updates/153.6.10-20261029-plugin-targeted/object-candidates/review-background.png"
-          ]
+            "NIKKE_files/work/client-updates/154.8.6-20261205-plugin-targeted/sprite-review.png"
+          ],
+          "note": "已实际查看每张图标。"
         },
-        "source_id": "icons-skill(hd)_assets_all.bundle:766627528668bce2b2206156af05479d95235539a51abd87c47df0ddbbb0e508"
+        "source_id": "icons-skill(hd)_assets_all.bundle:c8ddfe05b0696ce5a6dfbd1e817d4d79dafea00e71b12a838824349c852e4e8c"
       },
       {
         "normalized_bundle": "icons-skill(hd)_assets_all.bundle",
@@ -6164,6 +6185,90 @@
           ]
         },
         "source_id": "icons-skill(hd)_assets_all.bundle:766627528668bce2b2206156af05479d95235539a51abd87c47df0ddbbb0e508"
+      },
+      {
+        "normalized_bundle": "icons-skill(hd)_assets_all.bundle",
+        "sprite_name": "icn_skill_c522_ult",
+        "cab": "CAB-3b1d78c8360d84b421a2765e88f18d3d",
+        "path_id": "-8756083844755621118",
+        "size": [
+          76,
+          75
+        ],
+        "png_sha256": "952102449475cbf18f206f74f9bd18543d1b72bcb98a48a8ff8db32cdf6cccde",
+        "atlas_cab": null,
+        "rect": "Rectf(height=128.0, width=128.0, x=0.0, y=0.0)",
+        "pivot": "Vector2f(0.5, 0.5)",
+        "border": "Vector4f(0.0, 0.0, 0.0, 0.0)",
+        "file": "originals/icn_skill_c522_ult.png",
+        "review_status": "visually_verified",
+        "reviewed_at": "2026-12-05",
+        "review_note": "逐图核对原生技能 glyph；轮廓、透明通道及边界完整，与精确 Sprite 身份一致。",
+        "visual_review": {
+          "status": "passed",
+          "png_sha256": "952102449475cbf18f206f74f9bd18543d1b72bcb98a48a8ff8db32cdf6cccde",
+          "evidence": [
+            "NIKKE_files/work/client-updates/154.8.6-20261205-plugin-targeted/sprite-review.png"
+          ],
+          "note": "已实际查看每张图标。"
+        },
+        "source_id": "icons-skill(hd)_assets_all.bundle:c8ddfe05b0696ce5a6dfbd1e817d4d79dafea00e71b12a838824349c852e4e8c"
+      },
+      {
+        "normalized_bundle": "icons-skill(hd)_assets_all.bundle",
+        "sprite_name": "icn_skill_c530_ult",
+        "cab": "CAB-3b1d78c8360d84b421a2765e88f18d3d",
+        "path_id": "1145413775065892288",
+        "size": [
+          81,
+          114
+        ],
+        "png_sha256": "bc15f3c5cebb9c06c0bee1ceec3e2574282bee1ae866ff81033fb371d3c7523f",
+        "atlas_cab": null,
+        "rect": "Rectf(height=128.0, width=128.0, x=0.0, y=0.0)",
+        "pivot": "Vector2f(0.5, 0.5)",
+        "border": "Vector4f(0.0, 0.0, 0.0, 0.0)",
+        "file": "originals/icn_skill_c530_ult.png",
+        "review_status": "visually_verified",
+        "reviewed_at": "2026-12-05",
+        "review_note": "逐图核对原生技能 glyph；轮廓、透明通道及边界完整，与精确 Sprite 身份一致。",
+        "visual_review": {
+          "status": "passed",
+          "png_sha256": "bc15f3c5cebb9c06c0bee1ceec3e2574282bee1ae866ff81033fb371d3c7523f",
+          "evidence": [
+            "NIKKE_files/work/client-updates/154.8.6-20261205-plugin-targeted/sprite-review.png"
+          ],
+          "note": "已实际查看每张图标。"
+        },
+        "source_id": "icons-skill(hd)_assets_all.bundle:c8ddfe05b0696ce5a6dfbd1e817d4d79dafea00e71b12a838824349c852e4e8c"
+      },
+      {
+        "normalized_bundle": "icons-skill(hd)_assets_all.bundle",
+        "sprite_name": "icn_skill_c034_ult",
+        "cab": "CAB-3b1d78c8360d84b421a2765e88f18d3d",
+        "path_id": "7318624766456767512",
+        "size": [
+          118,
+          77
+        ],
+        "png_sha256": "a978b393d7f21441cd1ba7bb0e5890a2f45176ab77a5694605b188c1566018f5",
+        "atlas_cab": null,
+        "rect": "Rectf(height=128.0, width=128.0, x=0.0, y=0.0)",
+        "pivot": "Vector2f(0.5, 0.5)",
+        "border": "Vector4f(0.0, 0.0, 0.0, 0.0)",
+        "file": "originals/icn_skill_c034_ult.png",
+        "review_status": "visually_verified",
+        "reviewed_at": "2026-12-05",
+        "review_note": "逐图核对原生技能 glyph；轮廓、透明通道及边界完整，与精确 Sprite 身份一致。",
+        "visual_review": {
+          "status": "passed",
+          "png_sha256": "a978b393d7f21441cd1ba7bb0e5890a2f45176ab77a5694605b188c1566018f5",
+          "evidence": [
+            "NIKKE_files/work/client-updates/154.8.6-20261205-plugin-targeted/sprite-review.png"
+          ],
+          "note": "已实际查看每张图标。"
+        },
+        "source_id": "icons-skill(hd)_assets_all.bundle:c8ddfe05b0696ce5a6dfbd1e817d4d79dafea00e71b12a838824349c852e4e8c"
       }
     ],
     "mappings": {
@@ -6507,6 +6612,11 @@
           "skill1": "icn_skill_atkup_01",
           "skill2": "icn_skill_stathp_01",
           "burst": "icn_skill_c033_ult"
+        },
+        "34": {
+          "skill1": "icn_skill_damage_01",
+          "skill2": "icn_skill_atkup_01",
+          "burst": "icn_skill_c034_ult"
         },
         "40": {
           "skill1": "icn_skill_atkup_01",
@@ -7248,6 +7358,16 @@
           "skill2": "icn_skill_debuffremove_01",
           "burst": "icn_skill_c521_ult"
         },
+        "522": {
+          "skill1": "icn_skill_heal_01",
+          "skill2": "icn_skill_atkup_01",
+          "burst": "icn_skill_c522_ult"
+        },
+        "530": {
+          "skill1": "icn_skill_debuffimmune_01",
+          "skill2": "icn_skill_atkup_01",
+          "burst": "icn_skill_c530_ult"
+        },
         "532": {
           "skill1": "icn_skill_heal_01",
           "skill2": "icn_skill_overhealsave_01",
@@ -7469,8 +7589,8 @@
     },
     "method": "UnityPy Sprite.image RGBA PNG; native dimensions and alpha; no scaling or screenshot crop",
     "producer_sha256": "8a65ff186e27eb83f6c5b9fb932f6506a7e3bb939aa3da28ace827148cad6ca2",
-    "review_sha256": "b9f0d1ecf12c244670d78749290f4e0e70bb160671063c90e1a2b84f9601cfd6",
-    "character_directory_sha256": "a74ae6e991de41e820c1814726afc9808743e62d8269fa00884a29341eed92aa",
+    "review_sha256": "e4c3c972399a551475d547a445ead70706fb35e9652f09ef3de0743be33ea609",
+    "character_directory_sha256": "bbf044f59f82077d3d55ee55b5da2a2a29917d58448e7acb0a2db290ec9bd3dd",
     "review_digest_method": "SHA256 of component review digests; original per-item visual review remains binding",
     "components": [
       {
@@ -7486,6 +7606,13 @@
         "producer_sha256": "a0723f9b1a0b7a154e9f2b6697a7b9616d9d8dd6167898eded18ed3288caa0ba",
         "review_sha256": "4357c43422ec50be6afe958892f57d7b905f381e080cafef89ed1eb7c78d1d77",
         "character_directory_sha256": "a74ae6e991de41e820c1814726afc9808743e62d8269fa00884a29341eed92aa"
+      },
+      {
+        "schema": "character-card-objects-v1",
+        "manifest_sha256": "ec82489afacbcd70cced90668e6d4f6d09df14f14beb6e5aabdbca615a65bf81",
+        "producer_sha256": "b706fc78ff95b5574ae73877c824f23b4d85aee7b35943584bab161a272e1234",
+        "review_sha256": "9b3af10eacb8d0794bf1d36a01a6d6af6557632c3079683d2f27b86e00826b62",
+        "character_directory_sha256": "bbf044f59f82077d3d55ee55b5da2a2a29917d58448e7acb0a2db290ec9bd3dd"
       }
     ]
   },
@@ -8248,6 +8375,16 @@
       "size": [
         128,
         117
+      ]
+    },
+    {
+      "file": "skill-icons/burst/c034.png",
+      "sprite_name": "icn_skill_c034_ult",
+      "source_png_sha256": "a978b393d7f21441cd1ba7bb0e5890a2f45176ab77a5694605b188c1566018f5",
+      "output_png_sha256": "a978b393d7f21441cd1ba7bb0e5890a2f45176ab77a5694605b188c1566018f5",
+      "size": [
+        118,
+        77
       ]
     },
     {
@@ -9898,6 +10035,26 @@
       "size": [
         90,
         81
+      ]
+    },
+    {
+      "file": "skill-icons/burst/c522.png",
+      "sprite_name": "icn_skill_c522_ult",
+      "source_png_sha256": "952102449475cbf18f206f74f9bd18543d1b72bcb98a48a8ff8db32cdf6cccde",
+      "output_png_sha256": "952102449475cbf18f206f74f9bd18543d1b72bcb98a48a8ff8db32cdf6cccde",
+      "size": [
+        76,
+        75
+      ]
+    },
+    {
+      "file": "skill-icons/burst/c530.png",
+      "sprite_name": "icn_skill_c530_ult",
+      "source_png_sha256": "bc15f3c5cebb9c06c0bee1ceec3e2574282bee1ae866ff81033fb371d3c7523f",
+      "output_png_sha256": "bc15f3c5cebb9c06c0bee1ceec3e2574282bee1ae866ff81033fb371d3c7523f",
+      "size": [
+        81,
+        114
       ]
     },
     {

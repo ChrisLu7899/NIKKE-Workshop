@@ -121,6 +121,96 @@
         "note": "实际逐图查看当前原生portrait Sprite；与当前角色表及已验收默认standing身份一致，保留原生边界与alpha。"
       },
       "source": "character_avatars/c473/c473.png"
+    },
+    "c034": {
+      "schemaVersion": 1,
+      "assetId": "c034",
+      "resourceKey": "icons-char-mi(hd)_assets_mi_c034_00_s_ace673ca6e8d5e26b7120b0aa069834c.bundle",
+      "bundleHash": "ace673ca6e8d5e26b7120b0aa069834c",
+      "bundleSha256": "3e0b81a4178752d0e49dddd61b5cfdf48c57e2bb6c98bff2035216d7cbd60cc9",
+      "spriteName": "mi_c034_00_s",
+      "cab": "CAB-ef7fc0dadbe8b6c2edaa46310af2656d",
+      "pathId": "5131312105153705373",
+      "size": [
+        256,
+        512
+      ],
+      "pngSha256": "3c7d514c8e636583a446b9a157b35b97d21b7f8c5b00d3d835bdf69b2381f005",
+      "recipe": "UnityPy Sprite.image; original pixels, size and alpha; no crop, resize or repaint",
+      "reviewStatus": "passed",
+      "reviewedAt": "2026-12-05",
+      "visualReview": {
+        "sha256": "3c7d514c8e636583a446b9a157b35b97d21b7f8c5b00d3d835bdf69b2381f005",
+        "reviewer": "Codex visual QA",
+        "checks": {
+          "identity": true,
+          "face": true,
+          "originalFraming": true,
+          "alpha": true
+        },
+        "note": "逐图核对原生头像：基里驯鹿装、布蕾德圣诞装、思凯蓝发黄领巾；面部/边界/原生透明像素完整。"
+      },
+      "source": "character_avatars/c034/c034.png"
+    },
+    "c522": {
+      "schemaVersion": 1,
+      "assetId": "c522",
+      "resourceKey": "icons-char-mi(hd)_assets_mi_c522_00_s_36c12502a0385aa30fb4ec2612d2a448.bundle",
+      "bundleHash": "36c12502a0385aa30fb4ec2612d2a448",
+      "bundleSha256": "c7360de67e4a82c275c6777e9da887dfaa5ee8b28a42f31bcec98742840d988d",
+      "spriteName": "mi_c522_00_s",
+      "cab": "CAB-c568575070a164377fcd18495d5bc89f",
+      "pathId": "808648161804794719",
+      "size": [
+        256,
+        500
+      ],
+      "pngSha256": "7824ef0fc10d84bb4ba4b08cb026a4793ba59e82ebc3b7601f2b6c94d181b4b1",
+      "recipe": "UnityPy Sprite.image; original pixels, size and alpha; no crop, resize or repaint",
+      "reviewStatus": "passed",
+      "reviewedAt": "2026-12-05",
+      "visualReview": {
+        "sha256": "7824ef0fc10d84bb4ba4b08cb026a4793ba59e82ebc3b7601f2b6c94d181b4b1",
+        "reviewer": "Codex visual QA",
+        "checks": {
+          "identity": true,
+          "face": true,
+          "originalFraming": true,
+          "alpha": true
+        },
+        "note": "逐图核对原生头像：基里驯鹿装、布蕾德圣诞装、思凯蓝发黄领巾；面部/边界/原生透明像素完整。"
+      },
+      "source": "character_avatars/c522/c522.png"
+    },
+    "c530": {
+      "schemaVersion": 1,
+      "assetId": "c530",
+      "resourceKey": "icons-char-mi(hd)_assets_mi_c530_00_s_ef7f7a797c0c639fb2bca5bc97d474b8.bundle",
+      "bundleHash": "ef7f7a797c0c639fb2bca5bc97d474b8",
+      "bundleSha256": "c9176abcd3e2d701dd8d7adab1f0e8fde12d7f7983bfcbb189060dc630c00adc",
+      "spriteName": "mi_c530_00_s",
+      "cab": "CAB-d693b3a7fad223d2a33c289ac1ad09e3",
+      "pathId": "2235689453292108322",
+      "size": [
+        256,
+        467
+      ],
+      "pngSha256": "18e4da887327f6bafb533a096d6e74fba0ee3fa6015134d0e1382862e7fc2d15",
+      "recipe": "UnityPy Sprite.image; original pixels, size and alpha; no crop, resize or repaint",
+      "reviewStatus": "passed",
+      "reviewedAt": "2026-12-05",
+      "visualReview": {
+        "sha256": "18e4da887327f6bafb533a096d6e74fba0ee3fa6015134d0e1382862e7fc2d15",
+        "reviewer": "Codex visual QA",
+        "checks": {
+          "identity": true,
+          "face": true,
+          "originalFraming": true,
+          "alpha": true
+        },
+        "note": "逐图核对原生头像：基里驯鹿装、布蕾德圣诞装、思凯蓝发黄领巾；面部/边界/原生透明像素完整。"
+      },
+      "source": "character_avatars/c530/c530.png"
     }
   }
 }

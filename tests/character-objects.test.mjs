@@ -59,7 +59,7 @@ test('six native dolls and all 21 native favorite objects have identity-bound pa
 test('every imported object keeps exact native bytes, provenance and a decodable PNG header', async () => {
   const byName = validateObjectManifest(proof.source_manifest);
   assert.ok(!/"[A-Za-z]:[\\/]/.test(JSON.stringify(proof)), 'Delivered source evidence must not expose absolute workstation paths');
-  assert.equal(proof.items.length, 286);
+  assert.equal(proof.items.length, 289);
   for (const item of proof.items) {
     const b = await readFile(new URL(item.file, publicRoot));
     const hash = createHash('sha256').update(b).digest('hex');
@@ -68,7 +68,7 @@ test('every imported object keeps exact native bytes, provenance and a decodable
     assert.equal(hash, byName.get(item.sprite_name).png_sha256, item.file);
     assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], item.size);
   }
-  assert.equal(Object.keys(skills).length, 203);
+  assert.equal(Object.keys(skills).length, 206);
   for (const [rid, entry] of Object.entries(skills)) {
     assert.deepEqual(Object.keys(entry).sort(), ['burst', 'skill1', 'skill2']);
     assert.ok(proof.items.some(i => i.file === `skill-icons/${entry.burst}` && i.sprite_name === `icn_skill_c${rid.padStart(3, '0')}_ult`));
