@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { solveEquipment, solveEquipmentBatch, solveGlobal } from "./engine.js";
+import { solveEquipment, solveEquipmentBatch, solveGlobal } from "./compactEngine.js";
 
 const solvers = { single: solveEquipment, batch: solveEquipmentBatch, global: solveGlobal };
 

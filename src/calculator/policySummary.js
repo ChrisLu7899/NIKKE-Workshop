@@ -26,7 +26,16 @@ export function createPolicyStageSummary({
   maxStages = 8,
   tolerance = 1e-12,
   maxIterations = 100000,
+  getAction = stateIndex => policyAction(recordList, policy, stateIndex),
+  getActionInfo = getAction,
 }) {
+  // Precompute action descriptions once per state instead of inside the inner transition loop.
+  const actionTextByState = recordList.map((record, stateIndex) => {
+    if (!record || record.terminal) return null;
+    const action = getActionInfo(stateIndex);
+    return action ? describeAction(record.state, action) : null;
+  });
+
   const stages = [];
   let stageStart = new Map([[startIndex, 1]]);
 
@@ -38,17 +47,15 @@ export function createPolicyStageSummary({
 
     const actionGroups = new Map();
     stageStart.forEach((probability, stateIndex) => {
-      const record = recordList[stateIndex];
-      const action = policyAction(recordList, policy, stateIndex);
-      if (!record || !action) return;
-      const text = describeAction(record.state, action);
+      const text = actionTextByState[stateIndex];
+      if (!text) return;
       actionGroups.set(text, (actionGroups.get(text) || 0) + probability);
     });
     if (actionGroups.size !== 1) return { stages, branched: true };
 
     const [actionText] = actionGroups.keys();
     const representativeStateIndex = stageStart.keys().next().value;
-    const representativeAction = policyAction(recordList, policy, representativeStateIndex);
+    const representativeAction = getActionInfo(representativeStateIndex);
     const totalExpectedCost = [...stageStart].reduce(
       (sum, [stateIndex, probability]) => sum + probability * Number(values[stateIndex] || 0),
       0,
@@ -63,7 +70,7 @@ export function createPolicyStageSummary({
       const nextActive = new Map();
       active.forEach((stateProbability, stateIndex) => {
         const record = recordList[stateIndex];
-        const action = policyAction(recordList, policy, stateIndex);
+        const action = getAction(stateIndex);
         if (!record || !action) {
           addProbability(exits, stateIndex, stateProbability);
           return;
@@ -72,12 +79,7 @@ export function createPolicyStageSummary({
         stageExpectedCost += stateProbability * action.immediateCost;
         action.transitions.forEach(transition => {
           const probability = stateProbability * transition.probability;
-          const nextRecord = recordList[transition.index];
-          const nextAction = policyAction(recordList, policy, transition.index);
-          const nextActionText = nextRecord?.terminal || !nextAction
-            ? null
-            : describeAction(nextRecord.state, nextAction);
-          if (nextActionText === actionText) {
+          if (actionTextByState[transition.index] === actionText) {
             addProbability(nextActive, transition.index, probability);
           } else {
             addProbability(exits, transition.index, probability);

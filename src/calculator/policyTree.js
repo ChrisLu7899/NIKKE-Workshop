@@ -1,10 +1,36 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { createPolicyStageSummary } from "./policySummary.js";
+import { applyKeepOrReplacePolicy, evaluateKeepOrReplaceAction } from "./calculationRules.js";
 
-function selectedAction(records, policy, stateIndex) {
+function selectedAction(records, policy, stateIndex, values, compact, withTransitions = true) {
   const record = records[stateIndex];
   const actionIndex = policy[stateIndex];
-  return actionIndex >= 0 ? record?.actions[actionIndex] || null : null;
+  if (actionIndex < 0 || !record || record.terminal) return null;
+  if (record.actions[actionIndex]) return record.actions[actionIndex];
+  if (!compact || compact.selectedActions[stateIndex] < 0) return null;
+  const index = compact.stateActionOffsets[stateIndex] + compact.selectedActions[stateIndex];
+  const action = {
+    mode: compact.actionModes[index] === 1 ? "name" : "value",
+    lockMask: compact.actionMasks[index],
+    immediateCost: compact.actionCosts[index],
+    allowKeep: compact.allowKeep,
+  };
+  // Listing a child's next action must not expand that child's transitions.
+  if (!withTransitions) return action;
+  const transitions = compact.templateTransitions[compact.actionTemplateIds[index]];
+  if (compact.allowKeep) {
+    const decision = evaluateKeepOrReplaceAction(action.immediateCost, transitions, values, stateIndex);
+    const accepted = new Set([...decision.acceptedStateIndexes]
+      .filter(next => values[next] < values[stateIndex] - 1e-7));
+    action.candidateTransitions = transitions;
+    action.acceptedStateIndexes = [...accepted];
+    action.acceptedProbability = transitions.reduce((sum, t) => sum + (accepted.has(t.index) ? t.probability : 0), 0);
+    action.transitions = applyKeepOrReplacePolicy(transitions, stateIndex, accepted);
+  } else {
+    action.transitions = transitions;
+  }
+  record.actions[actionIndex] = action;
+  return action;
 }
 
 export function createPolicyBranchStage({
@@ -13,6 +39,7 @@ export function createPolicyBranchStage({
   values,
   startIndex,
   describeAction,
+  compact = null,
 }) {
   const record = records[startIndex];
   if (!record || record.terminal) {
@@ -33,6 +60,8 @@ export function createPolicyBranchStage({
     startIndex,
     describeAction,
     maxStages: 1,
+    getAction: index => selectedAction(records, policy, index, values, compact),
+    getActionInfo: index => selectedAction(records, policy, index, values, compact, false),
   });
   const stage = summary.stages[0];
   if (!stage) return null;
@@ -46,7 +75,7 @@ export function createPolicyBranchStage({
     totalExpectedCost: stage.totalExpectedCost,
     branches: stage.exitDistribution.map(({ stateIndex, probability }) => {
       const nextRecord = records[stateIndex];
-      const nextAction = selectedAction(records, policy, stateIndex);
+      const nextAction = selectedAction(records, policy, stateIndex, values, compact, false);
       return {
         stateIndex,
         probability,
@@ -67,6 +96,7 @@ export function createCandidateDecisionStage({
   values,
   startIndex,
   describeAction,
+  compact = null,
 }) {
   const record = records[startIndex];
   if (!record || record.terminal) {
@@ -84,7 +114,7 @@ export function createCandidateDecisionStage({
     };
   }
 
-  const action = selectedAction(records, policy, startIndex);
+  const action = selectedAction(records, policy, startIndex, values, compact);
   if (!action?.candidateTransitions || !Array.isArray(action.acceptedStateIndexes)) return null;
 
   const acceptedStateIndexes = new Set(action.acceptedStateIndexes);
@@ -99,7 +129,7 @@ export function createCandidateDecisionStage({
     }
     acceptedProbability += transition.probability;
     const nextRecord = records[transition.index];
-    const nextAction = selectedAction(records, policy, transition.index);
+    const nextAction = selectedAction(records, policy, transition.index, values, compact, false);
     branches.push({
       stateIndex: transition.index,
       probability: transition.probability,

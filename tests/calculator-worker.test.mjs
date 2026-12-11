@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { Worker } from "node:worker_threads";
 import { runCalculatorWorker } from "../src/calculator/workerClient.js";
-import { solveEquipment, solveGlobal } from "../src/calculator/engine.js";
+import { solveEquipment, solveGlobal } from "../src/calculator/compactEngine.js";
 import { createPolicyBranchStage } from "../src/calculator/policyTree.js";
 
 const fixtures = JSON.parse(await fs.readFile(new URL("./fixtures/calculator-worker-baseline.json", import.meta.url), "utf8"));
@@ -23,11 +23,10 @@ test("worker keeps pre-migration results for both rules, locks, forced slots and
     const result = await runCalculatorWorker("single", fixture, () => {}, threadFactory);
     const { value, firstActionText, stateCount, iterations } = result.exactSolution;
     assert.ok(Math.abs(value - fixture.expected.value) < 1e-7, fixture.name);
-    assert.deepEqual({ firstActionText, stateCount, iterations }, {
-      firstActionText: fixture.expected.firstActionText,
-      stateCount: fixture.expected.stateCount,
-      iterations: fixture.expected.iterations,
-    }, fixture.name);
+    assert.equal(firstActionText, fixture.expected.firstActionText, fixture.name);
+    // Compression and the numerical method intentionally change these diagnostics.
+    assert.ok(stateCount > 0 && iterations > 0);
+    assert.equal(result.exactSolution.solverKind, "compact-exact");
     assert.ok(result.exactSolution.model.targetByName instanceof Map);
     assert.ok(result.exactSolution.model.mandatoryCodes instanceof Set);
     const policy = result.exactSolution.policyData;

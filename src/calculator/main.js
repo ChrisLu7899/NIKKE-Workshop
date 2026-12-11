@@ -1048,6 +1048,7 @@ import {
         values: policyData.values,
         startIndex: stateIndex,
         describeAction: exactActionDescription,
+        compact: policyData.compact || null,
       };
       const candidateStage = exactSolution.calculationRule === CALCULATION_RULES.GLOBAL_CURRENT
         ? createCandidateDecisionStage(stageInput)

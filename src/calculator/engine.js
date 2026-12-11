@@ -785,7 +785,7 @@ export function globalProfileCacheKey(calculationRule, targets, initialState) {
   return `${normalizeCalculationRule(calculationRule)}|${targets.map(target => `${target.stat}:${target.tier}`).join("|")}|${exactStateKey(initialState)}`;
 }
 
-async function solveGlobalEquipmentProfile(equipment, targets, cache, calculationRule, progressCallback, stats) {
+async function solveGlobalEquipmentProfile(equipment, targets, cache, calculationRule, progressCallback, stats, solveExact) {
   if (!targets.length) {
     return {
       value: 0,
@@ -802,13 +802,13 @@ async function solveGlobalEquipmentProfile(equipment, targets, cache, calculatio
   const profileKey = globalProfileCacheKey(calculationRule, targets, initialState);
   if (cache.has(profileKey)) { stats.cacheHits += 1; return cache.get(profileKey); }
   stats.profileSolves += 1;
-  const solution = await solveExactOptimal(initialState, model, calculationRule, progressCallback);
+  const solution = await solveExact(initialState, model, calculationRule, progressCallback);
   cache.set(profileKey, solution);
   return solution;
 }
 
 
-export async function solveGlobal({ activeEquipments, config, calculationRule }, onProgress = () => {}) {
+export async function solveGlobal({ activeEquipments, config, calculationRule }, onProgress = () => {}, solveExact = solveExactOptimal) {
   const setBatchProgress = (percent, text) => onProgress({ percent, text });
   const setStatus = status => onProgress({ status });
   runExactSelfChecks();
@@ -866,6 +866,7 @@ export async function solveGlobal({ activeEquipments, config, calculationRule },
             calculationRule,
             () => {},
             optimizationStats,
+            solveExact,
           );
           equipmentResults.push({ ...equipment, targets, exactSolution });
           totalExpectedCost += exactSolution.value;
@@ -945,7 +946,7 @@ export async function solveGlobal({ activeEquipments, config, calculationRule },
     const targetInput = globalTargetInput(item.targets);
     const model = buildExactModel(targetInput);
     const initialState = buildExactInitialState(item.initialInput, model);
-    item.exactSolution = await solveExactOptimal(
+    item.exactSolution = await solveExact(
       initialState,
       model,
       calculationRule,
@@ -957,13 +958,13 @@ export async function solveGlobal({ activeEquipments, config, calculationRule },
   return { bestResult, candidateCount: candidatePlans.length + neighborhoodCandidateCount, evaluatedCount: evaluatedResults.length, optimizationStats };
 }
 
-export async function solveEquipment({ initialInput, targetInput, calculationRule }, onProgress = () => {}) {
+export async function solveEquipment({ initialInput, targetInput, calculationRule }, onProgress = () => {}, solveExact = solveExactOptimal) {
   const validationError = validateInputs(initialInput, targetInput);
   if (validationError) throw new Error(validationError);
   runExactSelfChecks();
   const model = buildExactModel(targetInput);
   const state = buildExactInitialState(initialInput, model);
-  const exactSolution = await solveExactOptimal(state, model, calculationRule, (stage, current, detail) => onProgress({ stage, current, detail }), true);
+  const exactSolution = await solveExact(state, model, calculationRule, (stage, current, detail) => onProgress({ stage, current, detail }), true);
   return { exactSolution, formulaResult: findFormulaFastPath(state, model, calculationRule) };
 }
 function validateInputs(initial, targets) {
@@ -979,20 +980,20 @@ function validateInputs(initial, targets) {
   return "";
 }
 
-export async function solveEquipmentBatch({ activeEquipments, calculationRule }, onProgress = () => {}) {
+export async function solveEquipmentBatch({ activeEquipments, calculationRule }, onProgress = () => {}, solveExact = solveExactOptimal) {
   const results = [];
   for (const [index, equipment] of activeEquipments.entries()) {
     const solved = await solveEquipment({ ...equipment, calculationRule }, ({ stage, current, detail }) => {
       const percent = (index + (stage === "graph" ? 0.36 : 0.72)) / activeEquipments.length * 100;
       const text = stage === "graph" ? `${equipment.label} · 已检查 ${current} 个状态，发现 ${detail} 个状态…` : `${equipment.label} · 第 ${current} 轮求解，残差 ${Number(detail).toExponential(2)}…`;
       onProgress({ percent, text });
-    });
+    }, solveExact);
     results.push({ ...equipment, ...solved });
     onProgress({ percent: (index + 1) / activeEquipments.length * 100, text: `${equipment.label} · 计算完成` });
   }
   return results;
 }
 
-export { validateInputs, TIER_PROBS, STAT_NAMES, STAT_TIER_VALUES, isTargetCode, targetIndexFromCode, exactActionDescription, statTierBasisPoints, statTierText };
+export { validateInputs, TIER_PROBS, STAT_NAMES, STAT_PROBS_BASE, STAT_TIER_VALUES, isTargetCode, targetIndexFromCode, exactActionDescription, statTierBasisPoints, statTierText };
 
 export { buildExactModel, buildExactInitialState, enumerateExactNameTransitions, enumerateExactValueTransitions };
